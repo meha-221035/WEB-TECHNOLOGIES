@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Support</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background:linear-gradient(to right,pink,blue,pink);
+        }
+        .box {
+            margin-top: 100px;
+            padding: 30px;
+            background: white;
+            display: inline-block;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        .watermark {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            opacity: 0.2;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Student Support</h1>
+    <p>Login using Firebase Google</p>
+    <button id="googleLogin" style="
+    padding:12px 25px;
+    font-size:16px;
+    background:#4285f4;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+">
+Login with Google
+</button>
+
+</div>
+
+<div class="watermark">
+  SHAIK MEHANAZ
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+ const firebaseConfig = {
+  apiKey: "AIzaSyAfLbwda6CdLH5Xn5c_YvYfd05ZL2YK_M0",
+  authDomain: "studentsupportoauth-d1b67.firebaseapp.com",
+  projectId: "studentsupportoauth-d1b67",
+  storageBucket: "studentsupportoauth-d1b67.firebasestorage.app",
+  messagingSenderId: "355730824430",
+  appId: "1:355730824430:web:83b69bc2068b6ff93227ff",
+  measurementId: "G-ZTPW2QDHGS"
+};
+ 
+  firebase.initializeApp(firebaseConfig);
+
+  const provider = new firebase.auth.GoogleAuthProvider();
+
+  document.getElementById("googleLogin").onclick = function () {
+    firebase.auth().signInWithPopup(provider)
+      .then((result) => {
+        alert("✅ Firebase Google Login Successful");
+      })
+      .catch((error) => {
+        console.error(error);
+        alert("❌ Login Failed");
+      });
+  };
+</script>
+
+</body>
+</html>
